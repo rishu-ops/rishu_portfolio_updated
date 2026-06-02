@@ -130,7 +130,22 @@ export default function Hero() {
           <p className="md:col-span-7 md:col-start-1 max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base">
             {profile.tagline}
           </p>
-          <div className="md:col-span-3 md:col-start-10 md:self-end">
+          <div className="md:col-span-3 md:col-start-10 md:self-end flex flex-wrap items-center gap-5">
+            <a
+              href="/Rishu_Rana_CV.pdf"
+              download="Rishu_Rana_CV.pdf"
+              data-cursor="hover"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-accent/40 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink sm:text-xs"
+              aria-label="Download resume PDF"
+            >
+              <span>Download CV</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-accent/50 text-[9px] transition-all duration-300 group-hover:border-ink/30"
+              >
+                ↓
+              </span>
+            </a>
             <a
               href="#about"
               className="group inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:text-cream sm:text-xs"

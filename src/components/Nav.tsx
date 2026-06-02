@@ -82,6 +82,15 @@ export default function Nav() {
           {/* Right cluster */}
           <div className="flex items-center gap-2 sm:gap-3">
             <a
+              href="/Rishu_Rana_CV.pdf"
+              download="Rishu_Rana_CV.pdf"
+              data-cursor="hover"
+              className="hidden items-center gap-2 rounded-full border border-accent/30 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-accent/80 transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink md:inline-flex"
+            >
+              Resume
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
               href={`mailto:${profile.email}`}
               className="hidden items-center gap-2.5 rounded-full border border-cream/15 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-cream/80 transition-colors duration-300 hover:border-accent hover:text-cream md:inline-flex"
             >
@@ -157,6 +166,15 @@ export default function Nav() {
                 {profile.email}
               </a>
             </div>
+            <a
+              href="/Rishu_Rana_CV.pdf"
+              download="Rishu_Rana_CV.pdf"
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center gap-3 rounded-full border border-accent/40 px-5 py-3 text-[10px] uppercase tracking-[0.22em] text-accent transition-all hover:border-accent hover:bg-accent hover:text-ink"
+            >
+              Download Resume
+              <span aria-hidden="true">↓</span>
+            </a>
             <div className="flex items-center gap-2.5 text-[10px] uppercase tracking-[0.22em] text-cream/70">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
