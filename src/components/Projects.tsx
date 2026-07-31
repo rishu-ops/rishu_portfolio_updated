@@ -205,10 +205,10 @@ function ProjectCard({
             onKeyDown={(e) => e.stopPropagation()}
             aria-label={`Visit ${project.title} live site`}
             data-cursor="hover"
-            className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-cream/25 bg-ink/70 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-cream backdrop-blur-md transition-all hover:border-accent hover:bg-accent hover:text-ink sm:right-4 sm:top-4 sm:gap-2 sm:px-4 sm:py-2 sm:text-xs"
+            className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-accent/60 bg-ink/80 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-accent backdrop-blur-md transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink sm:right-4 sm:top-4 sm:gap-2 sm:px-4 sm:py-2 sm:text-xs"
           >
-            <span>Visit</span>
-            <span aria-hidden="true">↗</span>
+            <span>Live</span>
+            <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-accent/50 text-[8px] transition-all duration-300 group-hover:border-ink/30">↗</span>
           </a>
         ) : null}
       </div>
@@ -257,10 +257,10 @@ function ProjectCard({
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => e.stopPropagation()}
                 data-cursor="hover"
-                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-accent hover:text-cream sm:text-xs"
+                className="group/live inline-flex items-center gap-2 rounded-full border border-accent/40 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink sm:px-4 sm:py-2 sm:text-xs"
               >
-                Live preview
-                <span aria-hidden="true">↗</span>
+                <span>Live preview</span>
+                <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-accent/50 text-[8px] transition-all duration-300 group-hover/live:border-ink/30">↗</span>
               </a>
             ) : null}
           </div>
@@ -412,10 +412,10 @@ function ProjectStrip({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="hover"
-                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-accent transition-colors hover:text-cream"
+                className="group/live inline-flex items-center gap-2 rounded-full border border-accent/40 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink sm:px-4 sm:py-2 sm:text-xs"
               >
-                Live preview
-                <span aria-hidden="true">↗</span>
+                <span>Live preview</span>
+                <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-accent/50 text-[8px] transition-all duration-300 group-hover/live:border-ink/30">↗</span>
               </a>
             )}
           </div>

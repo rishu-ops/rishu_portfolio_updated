@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import SectionHeader from "@/components/SectionHeader";
 import { gsap, ScrollTrigger, registerGsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -88,13 +89,58 @@ export default function Experience() {
                 </div>
                 <div className="space-y-4 sm:space-y-6 md:col-span-10">
                   <header
-                    className="flex flex-wrap items-baseline justify-between gap-2 sm:gap-4"
+                    className="flex flex-wrap items-start justify-between gap-2 sm:gap-4"
                     data-anim="in"
                   >
                     <div>
-                      <h3 className="font-display text-2xl font-bold uppercase leading-tight tracking-tightest text-cream sm:text-3xl md:text-4xl">
-                        {role.company}
-                      </h3>
+                      {/* Company name + logo */}
+                      <div className="flex flex-wrap items-center gap-3">
+                        {role.companyUrl ? (
+                          <a
+                            href={role.companyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-cursor="hover"
+                            className="group/comp flex flex-wrap items-center gap-3 transition-opacity hover:opacity-90"
+                            aria-label={`Visit ${role.company} on LinkedIn`}
+                          >
+                            <h3 className="font-display text-2xl font-bold uppercase leading-tight tracking-tightest text-cream transition-colors group-hover/comp:text-accent sm:text-3xl md:text-4xl">
+                              {role.company}
+                            </h3>
+                            {role.logo && (
+                              <div className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white/95 px-2.5 py-1.5 shadow-[0_0_16px_rgba(136,206,2,0.15)] transition-transform duration-300 group-hover/comp:scale-105">
+                                <Image
+                                  src={role.logo}
+                                  alt={`${role.company} logo`}
+                                  width={72}
+                                  height={28}
+                                  className="h-7 w-auto object-contain"
+                                />
+                              </div>
+                            )}
+                            <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-accent/40 text-[10px] text-accent transition-all duration-300 group-hover/comp:border-accent group-hover/comp:bg-accent group-hover/comp:text-ink">
+                              ↗
+                            </span>
+                          </a>
+                        ) : (
+                          <>
+                            <h3 className="font-display text-2xl font-bold uppercase leading-tight tracking-tightest text-cream sm:text-3xl md:text-4xl">
+                              {role.company}
+                            </h3>
+                            {role.logo && (
+                              <div className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white/95 px-2.5 py-1.5 shadow-[0_0_16px_rgba(136,206,2,0.15)]">
+                                <Image
+                                  src={role.logo}
+                                  alt={`${role.company} logo`}
+                                  width={72}
+                                  height={28}
+                                  className="h-7 w-auto object-contain"
+                                />
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
                       <p className="mt-1 text-xs text-cream/70 sm:text-sm">
                         {role.role} · {role.location} ({role.mode})
                       </p>

@@ -180,3 +180,27 @@ html.lenis body {
 .hairline {
   border-color: var(--line);
 }
+
+/* ── Hero Portrait ── */
+.hero-portrait-wrap {
+  position: relative;
+  width: clamp(200px, 28vw, 340px);
+}
+
+.hero-portrait {
+  /* static simple container */
+}
+
+/* Portrait corner bracket marks */
+.corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(136, 206, 2, 0.7);
+  border-style: solid;
+  z-index: 10;
+}
+.corner-tl { top: 8px;    left: 8px;    border-width: 1.5px 0 0 1.5px; }
+.corner-tr { top: 8px;    right: 8px;   border-width: 1.5px 1.5px 0 0; }
+.corner-bl { bottom: 8px; left: 8px;    border-width: 0 0 1.5px 1.5px; }
+.corner-br { bottom: 8px; right: 8px;   border-width: 0 1.5px 1.5px 0; }

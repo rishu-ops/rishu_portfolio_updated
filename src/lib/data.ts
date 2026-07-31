@@ -4,12 +4,12 @@
 export const profile = {
   name: "Rishu Rana",
   role: "Fullstack Developer",
-  yearsLabel: "1.5+ Years",
+  yearsLabel: "2 Years",
   tagline:
-    "Frontend-focused full-stack developer building scalable, high-performance web applications with React and Node.",
+    "Frontend-focused full-stack developer with 2 years of experience building scalable, high-performance web applications with React, Node, and AI feature integration.",
   about:
-    "Frontend-focused full-stack developer with 1.5+ years of experience in React.js and Node.js, building scalable, high-performance web applications. Skilled in modern frontend architecture, performance optimization, responsive UI development, and backend API integration. Passionate about writing clean, maintainable code and delivering efficient business solutions.",
-  location: "Chandigarh, India",
+    "Frontend-focused Full Stack Developer with 2 years of experience building web applications using React.js, Node.js, JavaScript, and REST APIs. Skilled in frontend development, responsive design, performance optimization, and AI feature integration. Strong understanding of clean code, reusable components, and backend integration. Focused on delivering reliable, scalable, and user-friendly applications.",
+  location: "India",
   email: "rishurana639@gmail.com",
   phone: "+91-6398301762",
   socials: {
@@ -20,34 +20,33 @@ export const profile = {
 };
 
 export const stats: { label: string; value: number; suffix?: string }[] = [
-  { label: "Years building", value: 1.5, suffix: "+" },
+  { label: "Years building", value: 2, suffix: "+" },
   { label: "Companies", value: 3 },
   { label: "Shipped projects", value: 4, suffix: "+" },
 ];
 
 export const skillGroups: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["JavaScript", "TypeScript"] },
-  { group: "Web", items: ["React.js", "Next.js", "Node.js", "Express.js"] },
-  { group: "State", items: ["Redux", "Redux Toolkit", "Zustand"] },
-  { group: "Databases", items: ["MongoDB", "PostgreSQL"] },
-  { group: "CMS", items: ["Payload CMS"] },
+  { group: "Frontend", items: ["React.js", "Next.js", "React Native"] },
+  { group: "Backend", items: ["Node.js", "Express.js"] },
+  { group: "State Management", items: ["Redux", "Redux Toolkit", "Zustand", "React Query"] },
+  { group: "Databases", items: ["MSSQL", "PostgreSQL", "MongoDB"] },
+  { group: "AI & Tools", items: ["OpenAI API", "Claude API", "Cursor", "Prompt Engineering"] },
+  { group: "Real-Time & CMS", items: ["Socket.IO", "Payload CMS"] },
   {
-    group: "UI",
-    items: ["Tailwind CSS", "Material-UI", "Shadcn", "Aceternity", "Bootstrap"],
+    group: "UI & Styling",
+    items: ["Tailwind CSS", "Material-UI", "Shadcn", "Ant Design", "Bootstrap"],
   },
-  { group: "Version Control", items: ["Git", "GitHub", "GitLab"] },
 ];
 
 // Simple Icons slugs for brand logos shown next to each marquee item.
-// Items not in this map render as text-only — leave them out rather than
-// using a wrong icon (the React icon used three times for React/Flow/PDF
-// looked redundant, so Flow + PDF + Zustand + Aceternity are text-only).
 export const iconSlugs: Record<string, string> = {
   JavaScript: "javascript",
   TypeScript: "typescript",
   "React.js": "react",
   React: "react",
   "Next.js": "nextdotjs",
+  "React Native": "react",
   "Node.js": "nodedotjs",
   "Express.js": "express",
   Express: "express",
@@ -74,28 +73,25 @@ export const skillsMarqueeA = [
   "TypeScript",
   "React.js",
   "Next.js",
+  "React Native",
   "Node.js",
   "Express.js",
   "Tailwind CSS",
   "Material-UI",
   "Shadcn",
-  "Aceternity",
 ];
 
 export const skillsMarqueeB = [
   "Redux Toolkit",
   "Zustand",
+  "React Query",
+  "OpenAI API",
+  "MSSQL",
   "PostgreSQL",
   "MongoDB",
-  "Payload CMS",
-  "Sequelize",
   "Socket.IO",
-  "React Flow",
-  "React PDF",
   "Ant Design",
   "Git",
-  "GitHub",
-  "GitLab",
 ];
 
 export type Experience = {
@@ -107,19 +103,23 @@ export type Experience = {
   dates: string;
   bullets: string[];
   stack: string[];
+  logo?: string;
+  companyUrl?: string;
 };
 
 export const experience: Experience[] = [
   {
     id: "lgs",
     company: "Lakhera Global Services",
-    role: "Fullstack Developer",
+    role: "Frontend Developer",
     location: "Chandigarh",
     mode: "Onsite",
-    dates: "Nov 2025 — Present",
+    dates: "Nov 2025 — June 2026",
+    logo: "/logo-lgs.png",
+    companyUrl: "https://www.linkedin.com/company/lakheraglobalservices/posts/?feedView=all",
     bullets: [
-      "Built ZYVO CRM frontend from scratch using React and TypeScript, delivering CRM, HRM, Leads, Tasks, Assets, workflow automation, and other core business modules in under 5 months.",
-      "Optimized application performance using lazy loading, code splitting, react-window, and memoization, reducing load time and improving scalability.",
+      "Built core modules including CRM, HRM, Leads, Tasks, Assets, and Workflow Automation for internal CRM (Zyvo) in under 6 months.",
+      "Optimized performance using lazy loading, code splitting, and React Window, reducing initial load time by ~40% and enabling smooth rendering of 10,000+ row tables.",
       "Built the LGS Website end-to-end using Next.js, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL, and Sequelize, delivering a server-driven platform with an admin panel for page editing, navigation management, and content control.",
     ],
     stack: [
@@ -135,28 +135,31 @@ export const experience: Experience[] = [
   {
     id: "rashi",
     company: "Rashi Technologies",
-    role: "Frontend Developer",
+    role: "Full Stack Developer",
     location: "New Delhi",
     mode: "Onsite",
     dates: "Nov 2024 — Nov 2025",
+    logo: "/logo-meribhakti.png",
+    companyUrl: "https://www.linkedin.com/company/rashitechnologies/",
     bullets: [
       "Developed the complete web interface of meribhaktiapp.com from scratch using Next.js.",
-      "Worked on backend workflows using Payload CMS.",
-      "Integrated Razorpay payment gateway for transactions.",
+      "Integrated payment gateway using Razorpay for transactions for 1,000+ users.",
       "Implemented user analytics and tracking using Google Analytics, Meta Pixel, Microsoft Clarity, and Google Ads.",
     ],
-    stack: ["Next.js", "React", "Payload CMS", "Razorpay", "TypeScript", "Git"],
+    stack: ["React.js", "Node.js", "JavaScript", "MongoDB", "Git"],
   },
   {
     id: "infotech",
     company: "Infotech Edge",
-    role: "Backend Developer (Contract)",
+    role: "Full Stack Developer",
     location: "Noida",
-    mode: "Remote",
+    mode: "Contract",
     dates: "May 2024 — Aug 2024",
+    logo: "/logo-infotech.png",
+    companyUrl: "https://www.linkedin.com/company/infotech-edge-pvt-ltd/posts/?feedView=all",
     bullets: [
-      "Developed role-based access control (RBAC) for Jobseeker, Recruiter, and Admin roles using Node.js.",
-      "Completed unfinished backend APIs for job search and filtering, enabling dynamic query-based results across multiple filter parameters.",
+      "Implemented RBAC on SeeJob for 3 user roles, securing 15+ API endpoints with Node.js and JWT.",
+      "Developed APIs for job search and filtering, enabling dynamic query-based results for job seekers across multiple filter parameters.",
     ],
     stack: ["React", "Node.js", "JavaScript", "MongoDB", "Git"],
   },
@@ -217,7 +220,7 @@ export const projects: Project[] = [
       "Wired up Google Analytics, Meta Pixel, Microsoft Clarity, and Google Ads for full-funnel measurement.",
     ],
     stack: ["Next.js", "React", "Payload CMS", "Razorpay", "TypeScript"],
-    url: "https://meribhaktiapp.com",
+    url: "https://play.google.com/store/apps/details?id=com.rashitechnologies.meribhakti&pcampaignid=web_share",
   },
   {
     id: "infotech-jobs",

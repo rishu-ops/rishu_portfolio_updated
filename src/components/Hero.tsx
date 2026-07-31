@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap, SplitText, registerGsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { profile } from "@/lib/data";
@@ -113,47 +114,96 @@ export default function Hero() {
         ref={contentRef}
         className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-12 pt-28 sm:px-8 sm:pb-20 sm:pt-32 md:px-10 md:pt-40"
       >
-        <p className="mb-5 text-[10px] uppercase tracking-[0.22em] text-muted sm:mb-7 sm:text-xs">
-          <span className="text-accent">↳</span> {profile.role} ·{" "}
-          {profile.location}
-        </p>
+        {/* Two-column layout: text left, portrait right */}
+        <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+          {/* ── Left: text content ── */}
+          <div className="flex-1">
+            <p className="mb-5 text-[10px] uppercase tracking-[0.22em] text-muted sm:mb-7 sm:text-xs">
+              <span className="text-accent">↳</span> {profile.role} ·{" "}
+              {profile.location}
+            </p>
 
-        <h1
-          ref={nameRef}
-          className="font-display font-bold uppercase tracking-tightest text-cream text-display-xl"
-        >
-          <span className="block">Rishu</span>
-          <span className="block text-accent">Rana.</span>
-        </h1>
-
-        <div className="mt-8 grid gap-5 border-t border-line pt-5 sm:mt-10 sm:gap-6 sm:pt-6 md:mt-12 md:grid-cols-12 md:pt-8">
-          <p className="md:col-span-7 md:col-start-1 max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base">
-            {profile.tagline}
-          </p>
-          <div className="md:col-span-3 md:col-start-10 md:self-end flex flex-wrap items-center gap-5">
-            <a
-              href="/Rishu_Rana_CV.pdf"
-              download="Rishu_Rana_CV.pdf"
-              data-cursor="hover"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-accent/40 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink sm:text-xs"
-              aria-label="Download resume PDF"
+            <h1
+              ref={nameRef}
+              className="font-display font-bold uppercase tracking-tightest text-cream text-display-xl"
             >
-              <span>Download CV</span>
-              <span
+              <span className="block">Rishu</span>
+              <span className="block text-accent">Rana.</span>
+            </h1>
+
+            <div className="mt-8 grid gap-5 border-t border-line pt-5 sm:mt-10 sm:gap-6 sm:pt-6 md:mt-12 md:pt-8">
+              <p className="max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base">
+                {profile.tagline}
+              </p>
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                <a
+                  href="/Rishu_Rana_CV.pdf"
+                  download="Rishu_Rana_CV.pdf"
+                  data-cursor="hover"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-accent/5 px-4 py-2.5 text-[10px] uppercase tracking-[0.22em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink sm:text-xs"
+                  aria-label="Download resume PDF"
+                >
+                  <svg className="h-3.5 w-3.5 fill-current transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24">
+                    <path d="M12 16l4-5h-3V4h-2v7H8l4 5zm-7 2h14v2H5v-2z" />
+                  </svg>
+                  <span>Download CV</span>
+                </a>
+
+                <a
+                  href={`mailto:${profile.email}`}
+                  data-cursor="hover"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-cream/20 bg-ink/40 px-4 py-2.5 text-[10px] uppercase tracking-[0.22em] text-cream transition-all duration-300 hover:border-accent hover:text-accent sm:text-xs"
+                  aria-label="Connect via email"
+                >
+                  <svg className="h-3.5 w-3.5 fill-current text-accent" viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                  </svg>
+                  <span>Connect</span>
+                </a>
+
+                <a
+                  href="#about"
+                  className="group inline-flex items-center gap-2.5 text-[10px] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:text-cream sm:text-xs"
+                  aria-label="Scroll to learn more"
+                >
+                  <span className="block h-px w-6 bg-cream/30 transition-all group-hover:w-10 group-hover:bg-accent" />
+                  Scroll
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* ── Right: profile portrait ── */}
+          <div className="hero-portrait-wrap mx-auto md:mx-0 md:flex-shrink-0">
+            {/* Simple clean portrait container */}
+            <div className="hero-portrait relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-line bg-ink/60 shadow-2xl">
+              <Image
+                src="/rishu-profile.jpg"
+                alt="Rishu Rana — profile photo"
+                fill
+                priority
+                sizes="(max-width: 768px) 280px, 340px"
+                className="hero-portrait-img object-cover object-[center_10%]"
+              />
+
+              {/* Minimal gradient overlay */}
+              <div
                 aria-hidden="true"
-                className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-accent/50 text-[9px] transition-all duration-300 group-hover:border-ink/30"
-              >
-                ↓
-              </span>
-            </a>
-            <a
-              href="#about"
-              className="group inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-cream/70 transition-colors hover:text-cream sm:text-xs"
-              aria-label="Scroll to learn more"
-            >
-              <span className="block h-px w-8 bg-cream/30 transition-all group-hover:w-14 group-hover:bg-accent sm:w-10" />
-              Scroll
-            </a>
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, transparent 80%, rgba(10,10,10,0.5) 100%)",
+                }}
+              />
+
+              {/* Status badge */}
+              <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-line bg-ink/80 px-3 py-1 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span className="text-[9px] uppercase tracking-[0.2em] text-cream/80">
+                  Available
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

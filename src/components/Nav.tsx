@@ -85,20 +85,21 @@ export default function Nav() {
               href="/Rishu_Rana_CV.pdf"
               download="Rishu_Rana_CV.pdf"
               data-cursor="hover"
-              className="hidden items-center gap-2 rounded-full border border-accent/30 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-accent/80 transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink md:inline-flex"
+              className="group hidden items-center gap-2 rounded-full border border-accent/40 bg-accent/5 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink md:inline-flex"
             >
-              Resume
-              <span aria-hidden="true">↓</span>
+              <svg className="h-3.5 w-3.5 fill-current transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24">
+                <path d="M12 16l4-5h-3V4h-2v7H8l4 5zm-7 2h14v2H5v-2z" />
+              </svg>
+              <span>Resume</span>
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="hidden items-center gap-2.5 rounded-full border border-cream/15 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-cream/80 transition-colors duration-300 hover:border-accent hover:text-cream md:inline-flex"
+              className="group hidden items-center gap-2 rounded-full border border-cream/20 bg-ink/40 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-cream/90 transition-all duration-300 hover:border-accent hover:text-accent md:inline-flex"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              Connect
+              <svg className="h-3.5 w-3.5 fill-current text-accent" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+              </svg>
+              <span>Connect</span>
             </a>
 
             <button
