@@ -1,57 +1,58 @@
 import type { Config } from "tailwindcss";
 
+// All values point at CSS variables defined in src/app/globals.css,
+// so the whole design system can be re-themed from one place.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: "#0a0a0a",
-        cream: "#eee5d6",
-        accent: "#88ce02",
-        muted: "#8a8478",
-        line: "rgba(238, 229, 214, 0.12)",
+        bg: "var(--color-bg)",
+        surface: "var(--color-surface)",
+        "surface-solid": "var(--color-surface-solid)",
+        brand: {
+          DEFAULT: "rgb(var(--color-brand-rgb) / <alpha-value>)",
+          hover: "var(--color-brand-hover)",
+          soft: "var(--color-brand-soft)",
+        },
+        ink: "var(--color-ink)",
+        body: "var(--color-body)",
+        muted: "var(--color-muted)",
+        tag: {
+          DEFAULT: "var(--color-tag)",
+          ink: "var(--color-tag-ink)",
+        },
+        line: "var(--color-line)",
+        letter: "var(--color-letter)",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        hand: ["var(--font-hand)", "cursive"],
       },
       fontSize: {
-        // Display scale
-        "display-sm": ["clamp(1.75rem, 5vw, 4rem)", { lineHeight: "1.05", letterSpacing: "-0.02em" }],
-        "display-md": ["clamp(2.25rem, 7.5vw, 5.5rem)", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
-        "display-lg": ["clamp(2.75rem, 11vw, 9rem)", { lineHeight: "0.95", letterSpacing: "-0.035em" }],
-        "display-xl": ["clamp(3rem, 15vw, 13rem)", { lineHeight: "0.92", letterSpacing: "-0.04em" }],
+        h1: ["var(--fs-h1)", { lineHeight: "0.95", letterSpacing: "-0.02em" }],
+        h2: ["var(--fs-h2)", { lineHeight: "1", letterSpacing: "-0.02em" }],
+        "card-title": ["var(--fs-card-title)", { lineHeight: "1.05", letterSpacing: "-0.02em" }],
+        lead: ["var(--fs-lead)", { lineHeight: "1.4" }],
+        // Named "copy"/"tag-size" so they don't clash with the `body`/`tag` colours
+        // (text-body = colour only, text-copy = 18px size only).
+        copy: ["var(--fs-body)", { lineHeight: "1.6" }],
+        btn: ["var(--fs-btn)", { lineHeight: "1" }],
+        "tag-size": ["var(--fs-tag)", { lineHeight: "1.4" }],
       },
-      letterSpacing: {
-        tightest: "-0.04em",
+      borderRadius: {
+        card: "var(--radius-card)",
+        btn: "var(--radius-btn)",
       },
-      animation: {
-        marquee: "marquee 40s linear infinite",
-        "marquee-reverse": "marquee-reverse 40s linear infinite",
-        grain: "grain 8s steps(10) infinite",
+      boxShadow: {
+        soft: "var(--shadow-soft)",
       },
-      keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        "marquee-reverse": {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0%)" },
-        },
-        grain: {
-          "0%, 100%": { transform: "translate(0, 0)" },
-          "10%": { transform: "translate(-5%, -10%)" },
-          "20%": { transform: "translate(-15%, 5%)" },
-          "30%": { transform: "translate(7%, -25%)" },
-          "40%": { transform: "translate(-5%, 25%)" },
-          "50%": { transform: "translate(-15%, 10%)" },
-          "60%": { transform: "translate(15%, 0%)" },
-          "70%": { transform: "translate(0%, 15%)" },
-          "80%": { transform: "translate(3%, 35%)" },
-          "90%": { transform: "translate(-10%, 10%)" },
-        },
+      maxWidth: {
+        container: "var(--container)",
+      },
+      transitionTimingFunction: {
+        soft: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

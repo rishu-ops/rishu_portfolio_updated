@@ -1,191 +1,159 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navLinks, profile } from "@/lib/data";
+import { ResumeIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
+
+// Home-page sections → nav tab (scroll-spy for the in-page tabs).
+const SECTION_TO_TAB: [section: string, tab: string][] = [
+  ["top", "home"],
+  ["work", "home"],
+  ["about", "about"],
+  ["experience", "about"],
+  ["skills", "about"],
+  ["contact", "contact"],
+];
 
 export default function Nav() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [spy, setSpy] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 24);
+      if (!isHome) return;
+      const probe = window.innerHeight * 0.35;
+      let current = "home";
+      for (const [id, tab] of SECTION_TO_TAB) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= probe) current = tab;
+      }
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      setSpy(atBottom ? "contact" : current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    window.addEventListener("resize", onScroll);
     return () => {
-      document.body.style.overflow = "";
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
-  }, [open]);
+  }, [isHome]);
 
-  // Close on Escape
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  const active = isHome
+    ? spy
+    : pathname.startsWith("/projects") || pathname.startsWith("/work")
+      ? "projects"
+      : "";
+
+  const sideHidden = scrolled ? "md:pointer-events-none md:opacity-0" : "opacity-100";
+
+  const links = (size: "top" | "bottom") =>
+    navLinks.map((link) => {
+      const isActive = active === link.id;
+      return (
+        <li key={link.id}>
+          <Link
+            href={link.href}
+            aria-current={isActive ? (link.href.includes("#") ? "location" : "page") : undefined}
+            className={`flex items-center rounded-full font-medium transition-colors duration-200 ${
+              size === "top" ? "h-10 px-5 text-[16px]" : "h-11 px-3.5 text-[15px] min-[380px]:px-4"
+            } ${isActive ? "bg-brand text-white" : "text-body hover:bg-brand-soft hover:text-brand"}`}
+          >
+            {link.label}
+          </Link>
+        </li>
+      );
+    });
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "border-b border-line bg-ink/70 backdrop-blur-lg"
-            : "border-b border-transparent bg-transparent"
-        }`}
-      >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3 sm:gap-6 sm:px-8 sm:py-4 md:px-10">
+      {/* Mobile: scrolls away with the page. Desktop: fixed, floats on scroll. */}
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-50 md:fixed">
+        <div
+          className={`nav-in container-x grid grid-cols-[1fr_auto_1fr] items-center transition-[padding] duration-300 ease-soft ${
+            scrolled ? "pt-4 md:pt-3" : "pt-4 md:pt-6"
+          }`}
+        >
           {/* Logo */}
-          <Link href="#top" className="group flex items-center gap-3" aria-label="Rishu Rana — home">
-            <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-cream/20 transition-colors duration-300 group-hover:border-accent">
-              <span className="font-display text-sm font-bold uppercase tracking-tightest text-cream transition-transform duration-500 group-hover:-translate-y-full">
-                RR
-              </span>
-              <span className="absolute font-display text-sm font-bold uppercase tracking-tightest text-accent translate-y-full transition-transform duration-500 group-hover:translate-y-0">
-                ↗
-              </span>
+          <Link
+            href="/"
+            aria-label="Rishu Rana — home"
+            tabIndex={scrolled ? -1 : 0}
+            className={`pointer-events-auto flex items-center gap-2.5 justify-self-start rounded-full pr-2 transition-opacity duration-300 sm:gap-3 ${sideHidden}`}
+          >
+            <span className="relative h-11 w-11 overflow-hidden rounded-full sm:h-12 sm:w-12">
+              <Image src="/rishu-profile.jpg" alt="" fill sizes="48px" className="object-cover object-[center_15%]" />
             </span>
-            <span className="hidden flex-col leading-none sm:flex">
-              <span className="font-display text-sm font-bold uppercase tracking-tightest text-cream">
-                Rishu Rana
-              </span>
-              <span className="mt-1 text-[10px] uppercase tracking-[0.24em] text-muted">
-                Fullstack Dev
-              </span>
+            <span className="whitespace-nowrap font-display text-[18px] font-semibold leading-none tracking-[-0.03em] text-ink min-[400px]:text-[20px] sm:text-[23px] md:hidden lg:inline">
+              {profile.name}
             </span>
           </Link>
 
-          {/* Center pill nav (desktop) */}
-          <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-1 rounded-full border border-line bg-ink/40 p-1.5 backdrop-blur-md">
-              {navLinks.map((link, i) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="group flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-cream/70 transition-all duration-300 hover:bg-cream/[0.04] hover:text-cream"
-                  >
-                    <span className="text-accent">0{i + 1}</span>
-                    <span>{link.label}</span>
-                  </Link>
-                </li>
-              ))}
+          {/* Pill navigation (desktop/tablet) — floats with a shadow once scrolled */}
+          <nav aria-label="Primary" className="pointer-events-auto col-start-2 hidden justify-self-center md:block">
+            <ul
+              className={`flex items-center gap-1 rounded-full bg-[rgba(253,251,248,0.94)] p-2 backdrop-blur-md transition-shadow duration-300 ${
+                scrolled ? "shadow-soft" : "shadow-[0_2px_14px_rgba(0,0,0,0.04)]"
+              }`}
+            >
+              {links("top")}
             </ul>
           </nav>
 
-          {/* Right cluster */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right: CTAs (black, like the rest of the main buttons) */}
+          <div
+            className={`pointer-events-auto col-start-3 flex items-center gap-2 justify-self-end transition-opacity duration-300 ${sideHidden}`}
+          >
+            <a href={`mailto:${profile.email}`} className="btn btn-primary btn-lg max-[359px]:hidden" tabIndex={scrolled ? -1 : 0}>
+              <MailIcon />
+              Say hello
+            </a>
             <a
               href="/Rishu_Rana_CV.pdf"
               download="Rishu_Rana_CV.pdf"
-              data-cursor="hover"
-              className="group hidden items-center gap-2 rounded-full border border-accent/40 bg-accent/5 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink md:inline-flex"
+              aria-label="Download CV (PDF)"
+              title="Download CV"
+              className="btn btn-primary btn-lg hidden w-11 !px-0 md:inline-flex"
+              tabIndex={scrolled ? -1 : 0}
             >
-              <svg className="h-3.5 w-3.5 fill-current transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24">
-                <path d="M12 16l4-5h-3V4h-2v7H8l4 5zm-7 2h14v2H5v-2z" />
-              </svg>
-              <span>Resume</span>
+              <ResumeIcon />
             </a>
             <a
-              href={`mailto:${profile.email}`}
-              className="group hidden items-center gap-2 rounded-full border border-cream/20 bg-ink/40 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-cream/90 transition-all duration-300 hover:border-accent hover:text-accent md:inline-flex"
+              href={profile.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Rishu Rana on LinkedIn (opens in a new tab)"
+              className="btn btn-primary btn-lg w-11 !px-0"
+              tabIndex={scrolled ? -1 : 0}
             >
-              <svg className="h-3.5 w-3.5 fill-current text-accent" viewBox="0 0 24 24">
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-              </svg>
-              <span>Connect</span>
+              <LinkedInIcon className="h-5 w-5" />
             </a>
-
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 transition-colors duration-300 hover:border-accent md:hidden"
-            >
-              <span className="sr-only">Menu</span>
-              <span
-                className={`absolute h-px w-4 bg-cream transition-all duration-300 ${
-                  open ? "rotate-45" : "-translate-y-[3px]"
-                }`}
-              />
-              <span
-                className={`absolute h-px w-4 bg-cream transition-all duration-300 ${
-                  open ? "-rotate-45" : "translate-y-[3px]"
-                }`}
-              />
-            </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile menu */}
-      <div
-        id="mobile-menu"
-        className={`fixed inset-0 z-40 bg-ink transition-all duration-500 md:hidden ${
-          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
-        }`}
-        aria-hidden={!open}
+      {/* Mobile: floating pill nav at the bottom of the screen, always in reach */}
+      <nav
+        aria-label="Primary"
+        className="fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 flex justify-center px-4 md:hidden"
       >
-        <div className="flex h-full flex-col px-6 pt-24 pb-10">
-          <nav aria-label="Mobile primary">
-            <ul className="space-y-5">
-              {navLinks.map((link, i) => (
-                <li key={link.href} className="border-b border-line pb-5">
-                  <Link
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="group flex items-baseline gap-5"
-                  >
-                    <span className="font-display text-xs uppercase tracking-[0.22em] text-accent">
-                      0{i + 1}
-                    </span>
-                    <span className="font-display text-4xl font-bold uppercase tracking-tightest text-cream transition-colors group-hover:text-accent">
-                      {link.label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="mt-auto space-y-6">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.24em] text-muted">Email</p>
-              <a
-                href={`mailto:${profile.email}`}
-                onClick={() => setOpen(false)}
-                className="mt-2 block font-display text-lg font-bold text-cream"
-              >
-                {profile.email}
-              </a>
-            </div>
-            <a
-              href="/Rishu_Rana_CV.pdf"
-              download="Rishu_Rana_CV.pdf"
-              onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-3 rounded-full border border-accent/40 px-5 py-3 text-[10px] uppercase tracking-[0.22em] text-accent transition-all hover:border-accent hover:bg-accent hover:text-ink"
-            >
-              Download Resume
-              <span aria-hidden="true">↓</span>
-            </a>
-            <div className="flex items-center gap-2.5 text-[10px] uppercase tracking-[0.22em] text-cream/70">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              Available for new work
-            </div>
-          </div>
-        </div>
-      </div>
+        <ul className="nav-in-up flex items-center gap-0.5 rounded-full border border-white/80 bg-[rgba(253,251,248,0.96)] p-1.5 shadow-soft backdrop-blur-md">
+          {links("bottom")}
+        </ul>
+      </nav>
     </>
   );
 }

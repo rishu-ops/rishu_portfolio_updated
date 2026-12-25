@@ -1,150 +1,204 @@
-"use client";
+import Image from "next/image";
+import SectionHeading from "@/components/SectionHeading";
+import CopyEmailButton from "@/components/CopyEmailButton";
+import { GitHubIcon, LinkedInIcon, MailIcon, ResumeIcon } from "@/components/Icons";
+import { extras, letter, profile } from "@/lib/data";
 
-import MagneticButton from "@/components/MagneticButton";
-import ShuffleText from "@/components/ShuffleText";
-import BracketLabel from "@/components/BracketLabel";
-import { profile } from "@/lib/data";
+// Colourful handwritten word (own decoration; letters cycle through a warm palette)
+const PALETTE = ["#e9b949", "#e07a5f", "#02594e", "#7c6fd8", "#3d8a99", "#ef6f8e"];
+function HandWord({ word, className = "" }: { word: string; className?: string }) {
+  return (
+    <span aria-hidden="true" className={`font-hand leading-none ${className}`}>
+      {word.split("").map((ch, i) => (
+        <span key={i} style={{ color: PALETTE[i % PALETTE.length] }}>
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Small four-point sparkle doodle. */
+function Sparkle({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 1.5c.6 4.8 2.7 7.6 7.8 9.3v.4c-5.1 1.7-7.2 4.5-7.8 9.3h-.4c-.6-4.8-2.7-7.6-7.8-9.3v-.4c5.1-1.7 7.2-4.5 7.8-9.3Z" />
+    </svg>
+  );
+}
+
+/** Own hand-drawn sun doodle for the letter's corner. */
+function SunDoodle() {
+  return (
+    <svg aria-hidden="true" width="96" height="96" viewBox="0 0 96 96" fill="none" className="shrink-0">
+      <path
+        d="M48 30c10 0 18 8 17 18-1 9-9 16-18 15-9 0-16-8-15-17 1-9 7-16 16-16Z"
+        stroke="#c9c2ef"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <path d="M47 33c7 1 12 7 11 14" stroke="#f3d77a" strokeWidth="3" strokeLinecap="round" />
+      {[
+        "M48 8v12",
+        "M48 76v12",
+        "M8 48h12",
+        "M76 48h12",
+        "M20 20l8 8",
+        "M68 68l8 8",
+        "M76 20l-8 8",
+        "M28 68l-8 8",
+      ].map((d) => (
+        <path key={d} d={d} stroke="#c9c2ef" strokeWidth="4" strokeLinecap="round" />
+      ))}
+    </svg>
+  );
+}
 
 export default function Contact() {
-  const socials: { label: string; href: string; download?: string; icon: JSX.Element }[] = [
-    {
-      label: "Email",
-      href: `mailto:${profile.email}`,
-      icon: (
-        <svg className="h-4 w-4 fill-current text-accent" viewBox="0 0 24 24">
-          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-        </svg>
-      ),
-    },
-    {
-      label: "LinkedIn",
-      href: profile.socials.linkedin,
-      icon: (
-        <svg className="h-4 w-4 fill-current text-accent" viewBox="0 0 24 24">
-          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.77a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z" />
-        </svg>
-      ),
-    },
-    {
-      label: "GitHub",
-      href: profile.socials.github,
-      icon: (
-        <svg className="h-4 w-4 fill-current text-accent" viewBox="0 0 24 24">
-          <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
-        </svg>
-      ),
-    },
-    {
-      label: "Download CV",
-      href: "/Rishu_Rana_CV.pdf",
-      download: "Rishu_Rana_CV.pdf",
-      icon: (
-        <svg className="h-4 w-4 fill-current text-accent" viewBox="0 0 24 24">
-          <path d="M12 16l4-5h-3V4h-2v7H8l4 5zm-7 2h14v2H5v-2z" />
-        </svg>
-      ),
-    },
-  ];
-
   return (
-    <section id="contact" className="relative border-b border-line">
-      <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-24 md:px-10 md:py-32">
-        <BracketLabel>Contact</BracketLabel>
+    <section id="contact" aria-labelledby="contact-title" className="section-y">
+      <div className="container-x">
+        <SectionHeading
+          id="contact-title"
+          title="Let's talk."
+          intro="I wrote you a little letter, in case you're wondering what working with me is like."
+        />
 
-        <h2 className="mt-8 font-display font-bold uppercase tracking-tightest text-cream text-display-xl sm:mt-10">
-          <span className="block">Let&apos;s</span>
-          <span className="block text-accent">talk.</span>
-        </h2>
+        <div data-reveal className="card relative mt-12 overflow-hidden max-sm:!px-3 max-sm:!pt-5 lg:mt-16 lg:!px-12 lg:!pb-14 lg:!pt-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            {/* ── Letter + connect ── */}
+            <div className="lg:col-span-7">
+              <figure className="relative rotate-[1.2deg] rounded-[22px] border-[7px] border-letter bg-white shadow-soft transition-transform duration-300 ease-soft hover:rotate-0">
+                <div className="relative px-6 pb-8 pt-7 sm:px-10 sm:pb-10 sm:pt-9">
+                  <div className="absolute right-4 top-4 hidden sm:block">
+                    <SunDoodle />
+                  </div>
 
-        <div className="mt-10 grid gap-8 border-t border-line pt-8 sm:mt-14 sm:gap-10 sm:pt-10 md:mt-20 md:grid-cols-12 md:pt-12">
-          <div className="md:col-span-6">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-muted sm:text-xs">
-              Email
-            </p>
-            <a
-              href={`mailto:${profile.email}`}
-              className="mt-2 block break-all font-display text-xl font-bold text-cream hover:text-accent sm:mt-3 sm:text-2xl md:text-3xl lg:text-4xl"
-              data-cursor="hover"
-            >
-              <ShuffleText text={profile.email} />
-            </a>
+                  <blockquote className="max-w-[34ch] font-hand text-[19px] leading-[1.35] text-ink sm:max-w-[40ch] sm:text-[21px]">
+                    <p>{letter.greeting}</p>
+                    {letter.paragraphs.map((p) => (
+                      <p key={p} className="mt-4">
+                        {p}
+                      </p>
+                    ))}
+                    <p className="mt-5">{letter.signoff}</p>
+                    <p className="mt-3">{letter.signature}</p>
+                  </blockquote>
 
-            <p className="mt-6 text-[10px] uppercase tracking-[0.22em] text-muted sm:mt-8 sm:text-xs md:mt-10">
-              Phone
-            </p>
-            <p className="mt-2 font-display text-lg font-bold text-cream sm:mt-3 sm:text-xl md:text-2xl lg:text-3xl">
-              {profile.phone}
-            </p>
+                  <div className="mt-4 flex justify-end sm:absolute sm:bottom-7 sm:right-8 sm:mt-0">
+                    <HandWord word="have a great day!" className="-rotate-6 text-[26px] sm:text-[30px]" />
+                  </div>
+                </div>
+                <figcaption className="sr-only">A letter from Rishu Rana</figcaption>
+              </figure>
 
-            <p className="mt-6 text-[10px] uppercase tracking-[0.22em] text-muted sm:mt-8 sm:text-xs md:mt-10">
-              Based in
-            </p>
-            <p className="mt-2 font-display text-lg font-bold text-cream sm:mt-3 sm:text-xl md:text-2xl lg:text-3xl">
-              {profile.location}
-            </p>
-          </div>
-
-          <div className="flex flex-col justify-between gap-8 md:col-span-6 md:gap-10">
-            <ul className="grid gap-2 sm:gap-3">
-              {socials.map((s) => (
-                <li key={s.label}>
+              <div className="max-sm:px-2">
+                <h3 className="heading-sub mt-12 text-[clamp(28px,1.3vw+19px,38px)] leading-none tracking-[-0.02em]">
+                  Let&apos;s connect
+                </h3>
+                <div className="mt-6 flex flex-wrap gap-3">
                   <a
-                    href={s.href}
-                    download={s.download}
-                    target={s.href.startsWith("mailto:") || s.download ? undefined : "_blank"}
-                    rel={
-                      s.href.startsWith("mailto:") || s.download
-                        ? undefined
-                        : "noopener noreferrer"
-                    }
-                    data-cursor="hover"
-                    className="group flex items-center justify-between gap-3 border-b border-line py-3 text-cream/80 hover:text-accent sm:py-4"
+                    href={profile.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-lg"
                   >
-                    <span className="flex items-center gap-2.5 text-[10px] uppercase tracking-[0.22em] text-muted group-hover:text-accent sm:text-xs">
-                      {s.icon}
-                      <span>{s.label}</span>
-                    </span>
-                    <span className="truncate text-right font-display text-sm sm:text-base md:text-lg">
-                      <ShuffleText
-                        text={
-                          s.label === "Email"
-                            ? profile.email
-                            : s.download
-                            ? "Rishu_Rana_CV.pdf"
-                            : s.href.replace(/^https?:\/\//, "")
-                        }
-                      />
-                    </span>
+                    <LinkedInIcon />
+                    LinkedIn
+                    <span className="sr-only">(opens in a new tab)</span>
                   </a>
-                </li>
-              ))}
-            </ul>
+                  <a href="/Rishu_Rana_CV.pdf" download="Rishu_Rana_CV.pdf" className="btn btn-primary btn-lg">
+                    <ResumeIcon />
+                    Resume
+                  </a>
+                  <CopyEmailButton email={profile.email} className="btn btn-primary btn-lg" />
+                  <a
+                    href={profile.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-lg"
+                  >
+                    <GitHubIcon />
+                    GitHub
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                  <a href={`mailto:${profile.email}`} className="btn btn-primary btn-lg">
+                    <MailIcon />
+                    Email me
+                  </a>
+                </div>
 
-            <div className="self-start md:self-end">
-              <MagneticButton as="a" href={`mailto:${profile.email}`}>
-                <span className="flex items-center gap-2">
-                  <svg className="h-4 w-4 fill-current text-accent" viewBox="0 0 24 24">
-                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                  </svg>
-                  <span>Start a conversation</span>
-                  <span className="text-accent">→</span>
+                <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 text-[15px] text-muted">
+                  <a href={`mailto:${profile.email}`} className="hover:text-brand">
+                    {profile.email}
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`} className="hover:text-brand">
+                    {profile.phone}
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <span>{profile.location}</span>
+                </p>
+
+                {extras.mentoringUrl ? (
+                  <div className="mt-10">
+                    <p className="text-lead text-body">
+                      If you&apos;d like some mentoring,
+                      <br />
+                      feel free to book a slot.
+                    </p>
+                    <a
+                      href={extras.mentoringUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary btn-lg mt-5"
+                    >
+                      Book a session
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+            {/* ── Decorations (desktop) ── */}
+            <div aria-hidden="true" className="group/deco relative hidden min-h-[560px] lg:col-span-5 lg:block">
+              <HandWord word="namaste!" className="absolute right-6 top-2 -rotate-[8deg] text-[56px]" />
+
+              {/* Sparkle doodles */}
+              <Sparkle className="absolute left-[18%] top-[6%] h-7 w-7 text-[#e9b949]" />
+              <Sparkle className="absolute right-[6%] top-[40%] h-5 w-5 text-[#7c6fd8]" />
+              <Sparkle className="absolute bottom-[26%] left-[6%] h-6 w-6 text-[#ef6f8e]" />
+
+              {/* Polaroid with tape */}
+              <figure className="absolute left-1/2 top-[38%] w-[210px] -translate-x-[40%] rotate-[5deg] rounded-[6px] bg-white p-3 pb-12 shadow-soft transition-transform duration-500 ease-soft group-hover/deco:rotate-[1deg]">
+                <span className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-3 rounded-sm bg-[#f6d9b8]/80" />
+                <span className="relative block aspect-square overflow-hidden rounded-[3px] bg-brand-soft">
+                  <Image src="/rishu-profile.jpg" alt="" fill sizes="200px" className="object-cover object-[center_15%]" />
                 </span>
-              </MagneticButton>
+                <figcaption className="absolute inset-x-0 bottom-3 text-center font-hand text-[22px] leading-none text-ink">
+                  hello from Kotdwar!
+                </figcaption>
+              </figure>
+
+              <div className="absolute left-2 top-[20%] flex items-center gap-4">
+                <svg width="80" height="46" viewBox="0 0 80 46" fill="none" className="shrink-0 text-body">
+                  <path
+                    d="M78 12C64 3 50 7 44 18c-4 7 2 12 6 8s0-12-9-10C30 18 17 28 6 37"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path d="M6 37l3-11M6 37l11-1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                <span className="-rotate-[4deg] font-hand text-[40px] leading-none text-body">a letter for you.</span>
+              </div>
+
+              <HandWord word="let's build!" className="absolute bottom-0 right-2 -rotate-[8deg] text-[64px]" />
             </div>
           </div>
         </div>
       </div>
-
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-5 py-6 text-[9px] uppercase tracking-[0.22em] text-muted sm:gap-4 sm:px-8 sm:py-8 sm:text-[10px] md:px-10">
-          <p>© {new Date().getFullYear()} Rishu Rana. All rights reserved.</p>
-          <p>
-            Built with <span className="text-cream">Next.js</span> ·{" "}
-            <span className="text-cream">GSAP</span> ·{" "}
-            <span className="text-cream">Lenis</span>
-          </p>
-        </div>
-      </footer>
     </section>
   );
 }

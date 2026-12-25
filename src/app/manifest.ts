@@ -8,14 +8,14 @@ export default function manifest(): MetadataRoute.Manifest {
       "Frontend-focused full-stack developer building scalable, high-performance web applications with React and Node.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0a0a0a",
-    theme_color: "#0a0a0a",
+    background_color: "#faf6ef",
+    theme_color: "#faf6ef",
     orientation: "portrait",
     categories: ["portfolio", "developer", "personal"],
     icons: [
       {
         src: "/icon",
-        sizes: "32x32",
+        sizes: "64x64",
         type: "image/png",
       },
       {

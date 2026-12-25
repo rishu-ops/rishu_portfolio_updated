@@ -1,24 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, Patrick_Hand } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import CustomCursor from "@/components/CustomCursor";
-import Grain from "@/components/Grain";
-import PageTransition from "@/components/PageTransition";
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import RevealObserver from "@/components/RevealObserver";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["700", "800"],
+  weight: ["600"],
   display: "swap",
 });
 
-const body = Inter({
+const body = Figtree({
   subsets: ["latin"],
   variable: "--font-body",
-  weight: ["400", "500", "600"],
+  weight: ["500", "600"],
+  display: "swap",
+});
+
+// Handwritten face, used only for the contact letter.
+const hand = Patrick_Hand({
+  subsets: ["latin"],
+  variable: "--font-hand",
+  weight: ["400"],
   display: "swap",
 });
 
@@ -31,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s · Rishu Rana",
   },
   description:
-    "Frontend-focused full-stack developer with 1.5+ years of experience in React.js and Node.js, building scalable, high-performance web applications.",
+    "Frontend-focused full-stack developer with 2 years of experience in React.js and Node.js, building scalable, high-performance web applications.",
   applicationName: "Rishu Rana",
   keywords: [
     "Rishu Rana",
@@ -41,7 +47,8 @@ export const metadata: Metadata = {
     "Node.js",
     "TypeScript",
     "Portfolio",
-    "Chandigarh",
+    "Kotdwar",
+    "Uttarakhand",
     "India",
   ],
   authors: [{ name: "Rishu Rana", url: SITE_URL }],
@@ -78,10 +85,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#faf6ef",
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
+  colorScheme: "light",
   viewportFit: "cover",
 };
 
@@ -95,7 +102,8 @@ const jsonLd = {
   telephone: "+91-6398301762",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Chandigarh",
+    addressLocality: "Kotdwar",
+    addressRegion: "Uttarakhand",
     addressCountry: "IN",
   },
   sameAs: [
@@ -115,25 +123,36 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${hand.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        {/* External CDN used by Marquee brand icons — warm up the connection up front. */}
-        <link rel="preconnect" href="https://cdn.simpleicons.org" crossOrigin="" />
-        <link rel="dns-prefetch" href="https://cdn.simpleicons.org" />
+        {/* Arms the scroll-reveal styles only when JS runs, so no-JS visitors see everything. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('reveal-on')",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans antialiased">
-        <PageTransition />
-        <Grain />
-        <CustomCursor />
+      <body className="antialiased">
+        <a
+          href="#main"
+          className="btn btn-primary fixed left-4 top-4 z-[100] -translate-y-24 focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         <Nav />
-        <SmoothScroll>
-          <main id="main">{children}</main>
-        </SmoothScroll>
+        <main id="main">{children}</main>
+        <Footer />
         <BackToTop />
+        <RevealObserver />
       </body>
     </html>
   );

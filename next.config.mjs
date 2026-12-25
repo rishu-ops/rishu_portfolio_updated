@@ -4,12 +4,10 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
+    // All images are self-hosted in /public (project shots are pre-compressed WebP, max 1600px).
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      // Auto-generated screenshots for project case cards.
-      // Replace with self-hosted assets in /public for production.
-      { protocol: "https", hostname: "image.thum.io" },
-    ],
+    // Cache optimised images for 31 days so Vercel doesn't re-process them on every visit/deploy.
+    minimumCacheTTL: 2678400,
   },
 };
 
