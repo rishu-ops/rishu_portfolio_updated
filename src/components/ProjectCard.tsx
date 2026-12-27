@@ -39,12 +39,53 @@ export function ProjectPreview({
   );
 }
 
-/** Tags row: client, year, optional stack. Shows marked placeholders for missing data. */
+/** "Built at <company>" credit for company work; plain client tag otherwise. */
+export function CreditTag({ project, size = "sm" }: { project: Project; size?: "sm" | "md" }) {
+  const md = size === "md";
+  if (!project.builtAt) {
+    return (
+      <span className={`tag !bg-brand-soft !text-brand ${md ? "!px-3 !py-1 !text-[13px]" : ""}`}>{project.client}</span>
+    );
+  }
+  return (
+    <span
+      className={`tag !gap-1.5 !bg-brand-soft !text-brand ${md ? "!px-3 !py-1 !text-[13px]" : ""}`}
+      title={`Built as part of the team at ${project.builtAt}`}
+    >
+      <svg width={md ? 14 : 12} height={md ? 14 : 12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4" />
+      </svg>
+      Built at {project.builtAt}
+    </span>
+  );
+}
+
+/** Marks an internal / logged-in product whose app screens are not shown publicly. */
+export function InternalBadge({ size = "sm" }: { size?: "sm" | "md" }) {
+  const md = size === "md";
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[rgba(30,41,59,0.12)] bg-white font-semibold text-ink ${
+        md ? "h-8 px-3 text-[13px]" : "h-7 px-2.5 text-[12px]"
+      }`}
+      title="Internal product: app screens are confidential and available on request"
+    >
+      <svg width={md ? 14 : 12} height={md ? 14 : 12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-brand">
+        <rect x="4" y="10.5" width="16" height="10.5" rx="2.5" />
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+      </svg>
+      Internal product · screens on request
+    </span>
+  );
+}
+
+/** Tags row: credit/client, year, internal badge. Shows marked placeholders for missing data. */
 export function ProjectMeta({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="tag !bg-brand-soft !text-brand">{project.client}</span>
+      <CreditTag project={project} />
       {project.year ? <DateBadge dates={project.year} showDuration={false} className="!h-7 !text-[12px]" /> : <span className={dashed}>Placeholder · year</span>}
+      {project.internal ? <InternalBadge /> : null}
     </div>
   );
 }

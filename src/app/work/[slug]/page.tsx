@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import CaseToc from "@/components/CaseToc";
 import DateBadge from "@/components/DateBadge";
 import Placeholder from "@/components/Placeholder";
-import { ProjectPreview, hasUrl } from "@/components/ProjectCard";
+import { CreditTag, InternalBadge, ProjectPreview, hasUrl } from "@/components/ProjectCard";
 import TechTag from "@/components/TechTag";
 import { ArrowRight, ArrowUpRight, GitHubIcon, MailIcon } from "@/components/Icons";
 import { profile, projects, type Project } from "@/lib/data";
@@ -46,8 +46,8 @@ export default function CaseStudyPage({ params }: Params) {
 
   const sections = [
     { id: "problem", label: "The problem" },
-    { id: "built", label: "What I built" },
-    { id: "approach", label: "How I approached it" },
+    { id: "built", label: project.builtAt ? "What I worked on" : "What I built" },
+    { id: "approach", label: project.builtAt ? "How the team approached it" : "How I approached it" },
     ...(shots.length ? [{ id: "screens", label: "Screens" }] : []),
     { id: "results", label: "Results" },
   ];
@@ -57,7 +57,7 @@ export default function CaseStudyPage({ params }: Params) {
     { label: "Role", value: project.role, icon: <UserIcon /> },
     { label: "Team", value: project.team, icon: <TeamIcon /> },
     { label: "Timeline", value: project.year || undefined, icon: <CalIcon /> },
-    { label: "Company", value: project.client, icon: <BuildingIcon /> },
+    { label: project.builtAt ? "Built at" : "Company", value: project.builtAt ?? project.client, icon: <BuildingIcon /> },
   ].filter((f) => f.value || f.label === "Role"); // hide unknown Team/Timeline instead of showing a placeholder
 
   return (
@@ -71,8 +71,9 @@ export default function CaseStudyPage({ params }: Params) {
           </Link>
 
           <div className="hero-in mt-8 flex flex-wrap items-center gap-2">
-            <span className="tag !bg-brand-soft !px-3 !py-1 !text-[13px] !text-brand">{project.client}</span>
+            <CreditTag project={project} size="md" />
             {project.year ? <DateBadge dates={project.year} showDuration={false} /> : null}
+            {project.internal ? <InternalBadge size="md" /> : null}
           </div>
 
           <h1 id="case-title" className="hero-in mt-5 max-w-4xl text-h1" style={delay(60)}>
@@ -101,6 +102,22 @@ export default function CaseStudyPage({ params }: Params) {
           </div>
         </div>
       </header>
+
+      {/* ── Confidentiality note for company work ── */}
+      {project.builtAt ? (
+        <div className="container-x -mt-2 mb-6">
+          <p className="flex max-w-3xl items-start gap-2.5 text-[14px] leading-relaxed text-muted">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 shrink-0 text-brand">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v5M12 8h.01" />
+            </svg>
+            <span>
+              Built as part of the team at {project.builtAt}. Details are kept general to respect confidentiality
+              {project.internal ? ", and only public pages are shown here." : "."}
+            </span>
+          </p>
+        </div>
+      ) : null}
 
       {/* ── Big preview ── */}
       <div className="container-x">
@@ -197,7 +214,7 @@ export default function CaseStudyPage({ params }: Params) {
             </Story>
 
             {/* 02 What I built */}
-            <Story id="built" n={num("built")} title="What I built">
+            <Story id="built" n={num("built")} title={project.builtAt ? "What I worked on" : "What I built"}>
               {project.bullets.length ? (
                 <ul className="grid gap-4 sm:grid-cols-2">
                   {project.bullets.map((b) => (
@@ -215,7 +232,7 @@ export default function CaseStudyPage({ params }: Params) {
             </Story>
 
             {/* 03 Approach */}
-            <Story id="approach" n={num("approach")} title="How I approached it">
+            <Story id="approach" n={num("approach")} title={project.builtAt ? "How the team approached it" : "How I approached it"}>
               {project.approach?.length ? (
                 <ol className="relative space-y-6">
                   <span aria-hidden="true" className="absolute bottom-4 left-[19px] top-4 w-px bg-[var(--color-line)]" />
@@ -234,7 +251,32 @@ export default function CaseStudyPage({ params }: Params) {
             </Story>
 
             {/* 04 Screens */}
-            {shots.length ? (
+            {shots.length && project.internal ? (
+              <Story id="screens" n={num("screens")} title="Screens">
+                <div className="flex flex-col items-start gap-5 rounded-[22px] border-2 border-dashed border-brand/30 bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+                  <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="4" y="10.5" width="16" height="10.5" rx="2.5" />
+                      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+                    </svg>
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-[22px] font-semibold leading-tight text-ink">App screens are confidential</p>
+                    <p className="mt-1.5 text-[16px] leading-relaxed text-body">
+                      {project.title} is an internal product, so its app screens aren&apos;t shown publicly. I&apos;m happy to walk
+                      you through the work in an interview.
+                    </p>
+                  </div>
+                  <a
+                    href={`mailto:${profile.email}?subject=${encodeURIComponent(`Walkthrough: ${project.title}`)}`}
+                    className="btn btn-primary btn-lg shrink-0"
+                  >
+                    <MailIcon />
+                    Request a walkthrough
+                  </a>
+                </div>
+              </Story>
+            ) : shots.length ? (
               <Story id="screens" n={num("screens")} title="Screens">
                 <div className="grid gap-5 sm:grid-cols-2">
                   {shots.map((src, i) => (
@@ -326,7 +368,10 @@ function MiniCard({ project, index }: { project: Project; index: number }) {
         <ProjectPreview project={{ ...project, images: undefined }} index={index} sizes="240px" />
       </span>
       <span className="min-w-0 flex-1 py-1 pr-2">
-        <span className="block text-[13px] font-semibold text-muted">{project.client}</span>
+        <span className="block text-[13px] font-semibold text-muted">
+          {project.builtAt ? `Built at ${project.builtAt}` : project.client}
+          {project.internal ? " · Internal product" : ""}
+        </span>
         <span className="mt-1 block font-display text-[clamp(18px,0.8vw+14px,22px)] font-semibold leading-tight text-brand">
           {project.title}
         </span>

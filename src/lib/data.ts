@@ -132,6 +132,10 @@ export type Project = {
   images?: string[];
   /** Show on the home page "Recent work" timeline. Everything appears on /projects. */
   featured?: boolean;
+  /** Company the work was done at, shown as "Built at …" (credit). Leave empty for personal projects. */
+  builtAt?: string;
+  /** Internal / logged-in product: only public pages are shown; app screens are "available on request". */
+  internal?: boolean;
 
   // ── Case study page (/work/[id]). Leave empty to show a marked placeholder. ──
   /** Your role, e.g. "Frontend Developer". */
@@ -197,7 +201,6 @@ export const projects: Project[] = [
     id: "growvo",
     image: "/work/growvo.webp", // live screenshot of the site
     // In-app screenshots: account email blurred.
-    images: ["/work/growvo.webp", "/work/growvo-home.webp", "/work/growvo-tasks.webp", "/work/growvo-social.webp"],
     title: "Growvo.AI",
     client: "Lakhera Global Services",
     summary:
@@ -209,23 +212,28 @@ export const projects: Project[] = [
       "Next.js",
       "React"
     ], // DRAFT: review
-    bullets: [
-      "Workspace dashboard tracking reach, published and scheduled posts, AI credits and workspace readiness.",
-      "Daily growth tasks with Growvo suggestions, refreshed every day.",
-      "Social Growth Agent that turns a topic, blog idea or keyword into channel-ready posts.",
-      "Creation tools for blogs, ad copy, repurposing, AI images, carousels, infographics and video."
-    ], // DRAFT: review
     problem: [
       "Creators, marketing teams and agencies juggle separate tools for SEO research, writing, approvals and posting to each network, and lose track of what actually got published."
-    ], // DRAFT: review
-    approach: [
-      "Organised the product around one loop: research, create, review, publish and report, so each tool feeds the next step.",
-      "Built the interface from reusable patterns, so new generators (carousels, infographics, video) slot into the same flow.",
-      "Kept the workspace honest: activity, failed runs and AI credits are always visible, so teams know what ran and what didn't."
     ], // DRAFT: review
     results: [
       "Growvo.AI is live with a free plan and self-serve sign-up, plus six free tools that work without an account.",
       "Publishing covers eight social networks or a website, with delivery confirmation for every post."
+    ], // DRAFT: review
+    builtAt: "Lakhera Global Services",
+    internal: true,
+    images: [
+      "/work/growvo.webp"
+    ], // public page only (in-app screens removed for confidentiality)
+    bullets: [
+      "SEO research: search audits, keyword research and rank tracking.",
+      "AI content creation for articles, captions, carousels and short video.",
+      "A review and approval flow, so drafts are signed off before they go out.",
+      "Multi-channel publishing with delivery confirmation, plus performance reports and client workspaces for agencies."
+    ], // DRAFT: review
+    approach: [
+      "Organised the product around one loop: research, create, review, publish and report.",
+      "Built each tool on shared patterns, so new content types slot into the same flow.",
+      "Offered free tools without sign-up, so people can try Growvo before creating an account."
     ], // DRAFT: review
     outcomes: [
       {
@@ -235,10 +243,6 @@ export const projects: Project[] = [
       {
         "value": "6",
         "label": "free tools, no sign-up needed"
-      },
-      {
-        "value": "50",
-        "label": "AI credits included on the free plan"
       }
     ], // DRAFT: review
   },
@@ -252,7 +256,6 @@ export const projects: Project[] = [
       { value: "< 6 mo", label: "to ship the core modules" },
     ],
     image: "/work/zyvo.webp", // live screenshot of the site
-    images: ["/work/zyvo.webp", "/work/zyvo-home.webp", "/work/zyvo-attendance.webp", "/work/zyvo-daily-report.webp"],
     title: "ZYVO CRM",
     client: "Lakhera Global Services",
     year: "2025 — Present",
@@ -274,9 +277,14 @@ export const projects: Project[] = [
       "Kept big views fast with lazy loading, code splitting, memoisation and react-window virtualisation, so 10,000+ row tables scroll smoothly.",
       "Used Socket.IO for real-time updates and React Flow to make complex workflow logic visual and editable."
     ], // DRAFT: review
+    builtAt: "Lakhera Global Services",
+    internal: true,
+    images: [
+      "/work/zyvo.webp"
+    ], // public page only (in-app screens removed for confidentiality)
     results: [
       "The core modules shipped in under six months.",
-      "Initial load time dropped by about 40%, and the platform now also covers attendance, daily reports, projects and inventory."
+      "Initial load time dropped by about 40%, and large tables stay smooth as the data grows."
     ], // DRAFT: review
   },
   {
@@ -286,7 +294,6 @@ export const projects: Project[] = [
     title: "ZYVO ERP",
     image: "/work/zyvo-erp.webp", // live screenshot of the site
     // In-app screenshots: university name, student details and amounts are blurred.
-    images: ["/work/zyvo-erp.webp", "/work/zyvo-erp-home.webp", "/work/zyvo-erp-instalments.webp"],
     summary:
       "A university ERP that brings admissions, fees and accounts, dispatch and support together in one place.",
     url: "https://erp.zyvolabs.com/welcome",
@@ -297,32 +304,32 @@ export const projects: Project[] = [
       "React",
       "Vite"
     ], // DRAFT: review
-    bullets: [
-      "Home dashboard with live counts for new students, pending registrations, eligibility and roll numbers.",
-      "Accounts module with fee dues, instalment approvals and a mismatch tracker to fix and resend payments.",
-      "Operations tools for student records, batch-wise Excel exports and bonafide letters.",
-      "Alerts that surface what needs attention, with Excel and PDF export on every list."
-    ], // DRAFT: review
     problem: [
       "Universities run admissions, fee collection, document dispatch and student support across separate registers and spreadsheets, which makes mismatches and pending work hard to spot."
     ], // DRAFT: review
+    builtAt: "Lakhera Global Services",
+    internal: true,
+    images: [
+      "/work/zyvo-erp.webp"
+    ], // public page only (in-app screens removed for confidentiality)
+    bullets: [
+      "Admissions: one place to bring in and track students.",
+      "Fees and accounts, so payments and dues are easy to follow.",
+      "Dispatch and support for documents and student queries.",
+      "A public product site, with sign-in for each institution."
+    ], // DRAFT: review
     approach: [
-      "Grouped the product the way a university office works: operations, accounts, dispatch, support and automations.",
-      "Gave every list search, batch filters and one-click Excel and PDF export, because staff live in spreadsheets.",
-      "Made dashboards lead with what needs action (pending, mismatched, not eligible) rather than vanity totals."
+      "Grouped the product the way a university office works: admissions, accounts, dispatch and support.",
+      "Designed screens around what needs action next, so staff spend less time hunting through records.",
+      "Kept data easy to take out, because university staff work heavily in spreadsheets."
     ], // DRAFT: review
     results: [
-      "ZYVO ERP is live for universities, with a public product site and sign-in for each institution.",
-      "Staff can find and fix fee mismatches from one screen instead of reconciling records by hand."
+      "ZYVO ERP is live for universities, with a public product site and sign-in for each institution."
     ], // DRAFT: review
     outcomes: [
       {
         "value": "4",
         "label": "core areas: admissions, fees, dispatch and support"
-      },
-      {
-        "value": "2",
-        "label": "export formats on every list: Excel and PDF"
       }
     ], // DRAFT: review
   },
@@ -368,6 +375,8 @@ export const projects: Project[] = [
         "label": "languages: English and Hindi"
       }
     ], // DRAFT: review
+    builtAt: "Lakhera Global Services",
+    internal: true,
   },
   {
     // Facts from lgscapitalgroup.com. Your role/contributions are not on the site.
@@ -409,6 +418,7 @@ export const projects: Project[] = [
         "label": "advisory services: M&A, fundraising, investor sourcing, HNI wealth"
       }
     ], // DRAFT: review
+    builtAt: "Lakhera Global Services",
   },
   {
     // Facts from codenestworld.com. Your role/contributions are not on the site.
@@ -491,6 +501,7 @@ export const projects: Project[] = [
         "label": "industry verticals, each with its own page"
       }
     ], // DRAFT: review
+    builtAt: "Lakhera Global Services",
   },
 ];
 
